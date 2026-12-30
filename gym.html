@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Anton&display=swap">
 <style>
-:root{--ink:#1c1b2b;--bg:#f2f2f7;--accent:#c8102e;--tint:#dadae8}
+:root{--ink:#f3f2f8;--bg:#14131c;--accent:#d3142f;--tint:#2f2d3f}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{font:400 1.06rem/1.55 "Archivo",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:inherit}ul{list-style:none;padding:0}
 .w{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-.demo{background:var(--ink);color:var(--bg);text-align:center;padding:.5rem 1rem;font-size:.88rem}
-body{background:var(--ink)}main,footer{background:var(--bg)}
+.demo{background:#a80f24;color:#fff;text-align:center;padding:.5rem 1rem;font-size:.88rem}
+body{background:#a80f24}main,footer{background:var(--bg)}
 .frame{background:var(--bg);margin:0 .8rem .8rem;border-radius:1.6rem;overflow:hidden}
 .bar-top{position:fixed;inset:0 0 auto;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 0;z-index:9}
 header{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0 0;gap:1rem}header p{font-weight:600}
@@ -32,7 +32,7 @@ h1{font-size:clamp(2.1rem,4.3vw,3.7rem)}h2{font-size:clamp(2rem,5vw,3.4rem);marg
 .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:3.5rem;align-items:start;padding:1rem 0 3rem}
 .hero p{font-size:1.2rem;max-width:38ch;margin:1.1rem 0 1.4rem}
 .btn{display:inline-block;background:var(--accent);color:#fff;font:inherit;font-weight:800;text-decoration:none;padding:.95rem 1.5rem;border:0;border-radius:99px;cursor:pointer;transition:background .2s,transform .15s}.btn:active{transform:scale(.97)}
-.btn::after{content:"→";display:inline-block;margin-left:.6rem;transition:transform .2s}.btn:hover{background:var(--ink)}.btn:hover::after{transform:translateX(.3rem)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn::after{content:"→";display:inline-block;margin-left:.6rem;transition:transform .2s}.btn:hover{background:var(--ink);color:var(--bg)}.btn:hover::after{transform:translateX(.3rem)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #now{font-weight:800;font-size:1.3rem}#now.on::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#1f9d55;margin-right:.6rem;animation:pulse 2s ease-out infinite}
 @keyframes pulse{from{box-shadow:0 0 0 0 #1f9d5588}to{box-shadow:0 0 0 .7rem #1f9d5500}}
 .week li{display:grid;grid-template-columns:2.7rem 1fr;gap:.1rem .7rem;padding:.42rem .6rem;align-items:center;font-size:.92rem;border-radius:6px}
@@ -46,7 +46,7 @@ section{padding:4.5rem 0}
 .band{background:var(--ink);color:var(--bg)}.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2.5rem}.pr h3{font-size:1.6rem;line-height:1.1;margin-bottom:.5rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
 form{display:grid;gap:1rem}label{font-weight:600;display:grid;gap:.3rem}
-input,select{font:inherit;color:inherit;width:100%;padding:.8rem;border:2px solid var(--ink);border-radius:6px;background:#fff}
+input,select{font:inherit;color:inherit;width:100%;padding:.8rem;border:2px solid var(--ink);border-radius:6px;background:#fff;color:#14131c}
 .visit{background:var(--tint)}.visit p{font-size:1.2rem;margin-bottom:1.4rem;max-width:36ch}
 footer{padding:1.6rem 0;font-size:.92rem}
 .stick{display:none}
@@ -84,6 +84,7 @@ h2,.sv li,.pr li,form{animation:rise linear both;animation-timeline:view();anima
 <footer><div class="w">Irumbu Gym</div></footer></div>
 <a class="btn stick" href="https://wa.me/919360955435?text=Hi%20Kavin%2C%20I%20saw%20your%20sample%20website.%20I%27d%20like%20one%20for%20my%20business.">Book a trial day</a>
 <script>
+// Opening hours and WhatsApp booking, used by every design
 const hours={"Mon": [["05:00", "11:00"], ["16:00", "22:00"]], "Tue": [["05:00", "11:00"], ["16:00", "22:00"]], "Wed": [["05:00", "11:00"], ["16:00", "22:00"]], "Thu": [["05:00", "11:00"], ["16:00", "22:00"]], "Fri": [["05:00", "11:00"], ["16:00", "22:00"]], "Sat": [["05:00", "11:00"], ["16:00", "22:00"]], "Sun": [["06:00", "10:00"]]};
 // Business time is always India time, wherever the visitor is
 const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -93,6 +94,11 @@ const on=today.find(([a,b])=>a<=now&&now<b),next=today.find(([a])=>a>now);
 document.getElementById("now").textContent=on?"Open now, until "+say(on[1]):next?"Closed now. Opens at "+say(next[0]):"Closed for today";
 document.getElementById("now").classList.toggle("on",!!on);
 document.querySelector(`[data-day="${p.weekday}"]`)?.classList.add("today");
+const f=document.getElementById("f");
+f.day.min=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
+f.onsubmit=ev=>{ev.preventDefault();
+const day=new Date(f.day.value+"T00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+location.href="https://wa.me/919360955435?text="+encodeURIComponent(`Hi, I'm ${f.elements.name.value}. I'd like to book: ${f.service.value} on ${day}.`)};
 // Size the name to fill the poster, whatever its length
 const poster=document.getElementById("poster"),big=poster.querySelectorAll(".big");
 const fit=()=>{big.forEach(b=>b.style.fontSize="100px");const t=big[0].firstElementChild.getBoundingClientRect();
@@ -101,10 +107,5 @@ fit();document.fonts.ready.then(fit);addEventListener("resize",fit);
 if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches){
 poster.onpointermove=e=>{const r=poster.getBoundingClientRect();poster.style.setProperty("--dx",(e.clientX-r.left-r.width/2)*.35+"px");poster.style.setProperty("--dy",(e.clientY-r.top-r.height/2)*.2+"px")};
 poster.onpointerleave=()=>{poster.style.setProperty("--dx","0px");poster.style.setProperty("--dy","0px")}}
-const f=document.getElementById("f");
-f.day.min=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
-f.onsubmit=ev=>{ev.preventDefault();
-const day=new Date(f.day.value+"T00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
-location.href="https://wa.me/919360955435?text="+encodeURIComponent(`Hi, I'm ${f.elements.name.value}. I'd like to book: ${f.service.value} on ${day}.`)};
 </script>
 </body></html>
