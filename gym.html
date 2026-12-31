@@ -5,83 +5,84 @@
 <title>Irumbu Gym | Strength gym in Chennai</title><meta name="description" content="Strength gym in Velachery, open from 5am Monday to Saturday. ₹1,500 a month, trial day ₹100."><meta name="robots" content="noindex">
 <meta property="og:title" content="Irumbu Gym | Strength gym in Chennai"><meta property="og:description" content="Strength gym in Velachery, open from 5am Monday to Saturday. ₹1,500 a month, trial day ₹100."><meta property="og:image" content="https://kavinjs.me/website-samples/gym-preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Anton&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Big+Shoulders+Display:wght@900&display=swap">
 <style>
-:root{--ink:#f3f2f8;--bg:#14131c;--accent:#d3142f;--tint:#2f2d3f}
+/* Concept: iron. Safety yellow, black steel, and a loaded bar that turns as you scroll */
+:root{--ink:#121116;--bg:#f5c800;--accent:#c0102a;--tint:#dbb300}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font:400 1.06rem/1.55 "Archivo",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+body{font:400 1.08rem/1.55 "Archivo",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:inherit}ul{list-style:none;padding:0}
-.w{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-.demo{background:#a80f24;color:#fff;text-align:center;padding:.5rem 1rem;font-size:.88rem}
-body{background:#a80f24}main,footer{background:var(--bg)}
-.frame{background:var(--bg);margin:0 .8rem .8rem;border-radius:1.6rem;overflow:hidden}
-.bar-top{position:fixed;inset:0 0 auto;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 0;z-index:9}
-header{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0 0;gap:1rem}header p{font-weight:600}
-/* Poster: the name twice. The top copy is clipped to a disc, so letters change colour inside it. */
-.poster{--h:clamp(17rem,44vh,31rem);--r:calc(var(--h)*.33);--dx:0px;--dy:0px;position:relative;height:var(--h);overflow:hidden}
-.ring{position:absolute;left:50%;top:50%;width:calc(var(--r)*2.86);height:calc(var(--r)*2.86);margin:calc(var(--r)*-1.43);animation:spin 48s linear infinite}
-.ring text{font:800 31px "Archivo",sans-serif;fill:var(--ink)}
-.big{position:absolute;inset:0;display:grid;place-items:center;font:400 14vw/.98 "Anton",Impact,sans-serif;text-align:center;white-space:nowrap}
-.big b{font-weight:400;background:var(--bg);padding:0 .06em}
-.big.inv{background:var(--accent);color:var(--bg);clip-path:circle(var(--r) at calc(50% + var(--dx)) calc(50% + var(--dy)));transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
-.big.inv b{background:none}
-@keyframes spin{to{transform:rotate(1turn)}}
-nav{display:flex;gap:1.4rem}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
-h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
-h1{font-size:clamp(2.1rem,4.3vw,3.7rem)}h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1.8rem}h3{font-size:1.15rem;font-weight:800}
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:3.5rem;align-items:start;padding:1rem 0 3rem}
-.hero p{font-size:1.2rem;max-width:38ch;margin:1.1rem 0 1.4rem}
-.btn{display:inline-block;background:var(--accent);color:#fff;font:inherit;font-weight:800;text-decoration:none;padding:.95rem 1.5rem;border:0;border-radius:99px;cursor:pointer;transition:background .2s,transform .15s}.btn:active{transform:scale(.97)}
-.btn::after{content:"→";display:inline-block;margin-left:.6rem;transition:transform .2s}.btn:hover{background:var(--ink);color:var(--bg)}.btn:hover::after{transform:translateX(.3rem)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-#now{font-weight:800;font-size:1.3rem}#now.on::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#1f9d55;margin-right:.6rem;animation:pulse 2s ease-out infinite}
-@keyframes pulse{from{box-shadow:0 0 0 0 #1f9d5588}to{box-shadow:0 0 0 .7rem #1f9d5500}}
-.week li{display:grid;grid-template-columns:2.7rem 1fr;gap:.1rem .7rem;padding:.42rem .6rem;align-items:center;font-size:.92rem;border-radius:6px}
-.week .bar{position:relative;height:.7rem;background:var(--tint);border-radius:3px;overflow:hidden}
-.bar i{position:absolute;inset-block:0;background:var(--ink);border-radius:3px}
-.week .t{grid-column:2;font-variant-numeric:tabular-nums}
-.today{background:var(--tint)}.today .bar{background:var(--bg)}.today .bar i{background:var(--accent)}
-section{padding:4.5rem 0}
-.sv li{display:flex;justify-content:space-between;gap:1.5rem;padding:1.15rem 0;border-top:2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 0 no-repeat;transition:background-size .3s,color .2s,padding .3s}
-.sv strong{white-space:nowrap;font-size:1.15rem}.sv p{max-width:52ch}
-.band{background:var(--ink);color:var(--bg)}.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2.5rem}.pr h3{font-size:1.6rem;line-height:1.1;margin-bottom:.5rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
-form{display:grid;gap:1rem}label{font-weight:600;display:grid;gap:.3rem}
-input,select{font:inherit;color:inherit;width:100%;padding:.8rem;border:2px solid var(--ink);border-radius:6px;background:#fff;color:#14131c}
-.visit{background:var(--tint)}.visit p{font-size:1.2rem;margin-bottom:1.4rem;max-width:36ch}
-footer{padding:1.6rem 0;font-size:.92rem}
+.w{width:min(1120px,100% - 2.4rem);margin-inline:auto}
+.demo{background:var(--ink);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.9rem}
+h1,h2,h3,.big,.sv strong{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(3rem,7vw,5.6rem)}h2{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:1.8rem}h3{font-size:1.7rem;line-height:1}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.6rem;font-weight:800}
+nav{display:flex;gap:.4rem}nav a{min-height:44px;display:flex;align-items:center;padding:0 .9rem;text-decoration:none}nav a:hover{background:var(--ink);color:var(--bg)}
+.big{font-size:23vw;text-align:center;white-space:nowrap;line-height:.86;padding-top:1rem}
+/* Barbell: plates are stacks of discs in CSS 3D */
+.rig{height:clamp(12rem,34vw,24rem);perspective:1400px;display:grid;place-items:center;overflow:hidden;--u:min(.86px,.09vw)}
+.bell{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(var(--turn,-32deg))}
+.bell i,.bell b{position:absolute;border-radius:50%}
+.bell b{width:calc(940*var(--u));height:calc(22*var(--u));left:calc(-470*var(--u));top:calc(-11*var(--u));border-radius:99px;background:linear-gradient(#f4f4f4,#777 55%,#333)}
+.bell b+b{transform:rotateX(90deg)}
+.bell i{width:calc(var(--d)*var(--u));height:calc(var(--d)*var(--u));left:calc(var(--d)*var(--u)/-2);top:calc(var(--d)*var(--u)/-2);transform:translateX(calc(var(--x)*var(--u))) rotateY(90deg);background:var(--c);box-shadow:inset 0 0 0 2px #0006}
+.bell i.face{background:radial-gradient(circle,#111 0 6%,#bbb 7% 11%,var(--c) 12% 30%,#0005 31% 33%,var(--c) 34% 62%,#0005 63% 65%,var(--c) 66% 88%,#fff3 89% 92%,var(--c) 93%)}
+.strip{background:var(--ink);color:var(--bg);text-align:center;padding:.8rem 1rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:end;padding-block:3.5rem}
+.hero p{font-size:1.25rem;max-width:40ch;margin:1.2rem 0 1.6rem;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:var(--accent);color:#fff;font:800 1.1rem "Archivo",sans-serif;text-transform:uppercase;text-decoration:none;padding:.8rem 1.6rem;border:0;cursor:pointer;box-shadow:.35rem .35rem 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(.15rem,.15rem);box-shadow:.2rem .2rem 0 var(--ink)}.btn:active{transform:translate(.35rem,.35rem);box-shadow:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#now{font-weight:800;font-size:1.3rem;margin-bottom:.8rem}#now::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:var(--accent);margin-right:.6rem}#now.on::before{background:#0a6b33}
+.week{border:3px solid var(--ink);padding:.4rem}.week li{display:grid;grid-template-columns:2.8rem 1fr;gap:.1rem .7rem;padding:.4rem .5rem;align-items:center;font-size:.92rem}
+.week .bar{position:relative;height:.8rem;background:var(--tint);overflow:hidden}.bar i{position:absolute;inset-block:0;background:var(--ink)}
+.week .t{grid-column:2;font-variant-numeric:tabular-nums;font-weight:600}
+.week .today{background:var(--ink);color:#fff}.today .bar{background:#fff3}.today .bar i{background:var(--bg)}
+section{padding-block:4.5rem}
+/* Price rack: each plan gets a bigger plate */
+#prices{background:var(--ink);color:#fff}#prices h2{color:var(--bg)}
+.sv{counter-reset:p}.sv li{display:grid;grid-template-columns:7rem 1fr auto;gap:1.5rem;align-items:center;padding:1.3rem 0;border-top:2px solid #fff3}
+.sv li::before{content:"";justify-self:center;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,var(--ink) 0 11%,#ddd 12% 17%,var(--c) 18% 44%,#0006 45% 49%,var(--c) 50% 82%,#fff4 83% 88%,var(--c) 89%);transition:rotate .5s}
+.sv li:nth-child(1){--s:3.6rem;--c:#eee}.sv li:nth-child(2){--s:4.6rem;--c:#f2c500}.sv li:nth-child(3){--s:5.6rem;--c:#2257c4}.sv li:nth-child(n+4){--s:6.6rem;--c:#d3142f}
+.sv p{max-width:48ch;margin-top:.4rem;color:#d9d9d9}.sv strong{font-size:clamp(2rem,4vw,3.2rem);white-space:nowrap;color:var(--bg)}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.5rem}
+.pr li{border:3px solid var(--ink);padding:2rem}.pr li+li{background:var(--ink);color:var(--bg)}.pr h3{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:.8rem}.pr p{font-weight:600}
+#book{background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}.two p{font-size:1.2rem}
+form{display:grid;gap:1.1rem}label{font-weight:800;display:grid;gap:.35rem;text-transform:uppercase;font-size:.95rem}
+input,select{font:600 1.08rem "Archivo",sans-serif;color:var(--ink);width:100%;min-height:52px;padding:.6rem .8rem;border:3px solid var(--ink);border-radius:0;background:#fff}
+form .btn{margin-top:.4rem}
+#visit p{font-size:1.25rem;margin-bottom:1.6rem;font-weight:600}
+footer{padding:1.4rem 0;font-weight:800;border-top:3px solid var(--ink)}
 .stick{display:none}
-@media(hover:hover){.sv li:hover{background-size:100% 100%;color:var(--bg);padding-inline:1.2rem}}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-.bar-top{animation:grow linear;animation-timeline:scroll()}@keyframes grow{to{transform:none}}
-h2,.sv li,.pr li,form{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes rise{from{opacity:.15;translate:0 2.2rem}}}}
-@media(max-width:760px){.poster{--h:clamp(17rem,44vh,23rem)}.big span{display:block}.frame{margin:0 .45rem .45rem;border-radius:1.2rem}nav,.hero .btn{display:none}footer{padding-bottom:6rem}.hero,.two,.pr{grid-template-columns:1fr;gap:2.2rem}.hero{padding:2rem 0 3rem}section{padding:3.2rem 0}
-.stick{display:block;position:fixed;inset:auto 1rem 1rem;text-align:center;box-shadow:0 6px 20px #0004}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+@media(max-width:760px){nav,.hero .btn{display:none}.hero,.two{grid-template-columns:1fr;gap:2.2rem}.hero{padding-block:2.5rem}section{padding-block:3.2rem}footer{padding-bottom:6.5rem}
+.big span{display:block}.big{font-size:39vw}
+.sv li{grid-template-columns:4rem 1fr;gap:.6rem 1rem}.sv li::before{width:calc(var(--s)*.55);height:calc(var(--s)*.55);grid-row:span 2}.sv strong{grid-column:2}
+.stick{display:flex;position:fixed;inset:auto 1rem 1rem;border:2px solid #fff;box-shadow:0 6px 20px #0006}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 </style>
 </head>
 <body>
 <p class="demo">Sample site by Kavin J S. The business, prices and address are made up. Buttons message Kavin.</p>
-<div class="bar-top" aria-hidden="true"></div>
-<div class="frame"><header class="w"><p>Strength gym in Velachery</p><nav><a href="#prices">Prices</a><a href="#book">Book</a><a href="#visit">Find us</a></nav></header>
+<header class="w"><p>Strength gym in Velachery</p><nav aria-label="Page"><a href="#prices">Prices</a><a href="#book">Book</a><a href="#visit">Find us</a></nav></header>
 <main>
-<div class="poster" id="poster">
-  <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><path id="c" fill="none" d="M200 200m-170 0a170 170 0 1 1 340 0a170 170 0 1 1-340 0"/><text><textPath href="#c" textLength="1062">Open from 5am · ₹1,500 a month · Trial day ₹100 ·</textPath></text></svg>
-  <p class="big"><b><span>Irumbu</span> <span>Gym</span></b></p><p class="big inv" aria-hidden="true"><b><span>Irumbu</span> <span>Gym</span></b></p>
-</div>
+<p class="big"><span>Irumbu</span> <span>Gym</span></p>
+<div class="rig" aria-hidden="true"><div class="bell" id="bell"><b></b><b></b></div></div>
+<p class="strip">Open from 5am · ₹1,500 a month · Trial day ₹100 ·</p>
 <div class="hero w">
   <div><h1>Lift before work, from 5am</h1><p>Irumbu is a strength gym in Velachery, open early Monday to Saturday. Try it for a day for ₹100.</p><a class="btn" href="https://wa.me/919360955435?text=Hi%20Kavin%2C%20I%20saw%20your%20sample%20website.%20I%27d%20like%20one%20for%20my%20business.">Book a trial day</a></div>
-  <div><p id="now" style="margin:0 0 .8rem">Opening hours</p><ul class="week"><li data-day="Mon"><b>Mon</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Tue"><b>Tue</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Wed"><b>Wed</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Thu"><b>Thu</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Fri"><b>Fri</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Sat"><b>Sat</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Sun"><b>Sun</b><span class="bar" aria-hidden="true"><i style="left:5.56%;width:22.22%"></i></span><span class="t">6am–10am</span></li></ul></div>
+  <div><p id="now">Opening hours</p><ul class="week"><li data-day="Mon"><b>Mon</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Tue"><b>Tue</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Wed"><b>Wed</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Thu"><b>Thu</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Fri"><b>Fri</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Sat"><b>Sat</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Sun"><b>Sun</b><span class="bar" aria-hidden="true"><i style="left:5.56%;width:22.22%"></i></span><span class="t">6am–10am</span></li></ul></div>
 </div>
-<section id="prices" class="w"><h2>Membership and coaching prices</h2><ul class="sv"><li><div><h3>Trial day</h3><p>Full access, with a coach to show you around.</p></div><strong>₹100</strong></li><li><div><h3>Monthly</h3><p>All the equipment, any time we&#x27;re open. No joining fee.</p></div><strong>₹1,500</strong></li><li><div><h3>Quarterly</h3><p>Costs ₹500 less than three single months and includes a training plan written for you.</p></div><strong>₹4,000</strong></li><li><div><h3>Personal training</h3><p>Twelve one-on-one sessions with a coach.</p></div><strong>₹6,000</strong></li></ul></section>
-<section class="band"><div class="w"><ul class="pr"><li><h3>Never touched a barbell?</h3><p>A coach teaches you the basics before you lift anything.</p></li><li><h3>Pay one month at a time</h3><p>Monthly members can stop whenever they like. There&#x27;s no lock-in.</p></li></ul></div></section>
+<section id="prices"><div class="w"><h2>Membership and coaching prices</h2><ul class="sv"><li><div><h3>Trial day</h3><p>Full access, with a coach to show you around.</p></div><strong>₹100</strong></li><li><div><h3>Monthly</h3><p>All the equipment, any time we&#x27;re open. No joining fee.</p></div><strong>₹1,500</strong></li><li><div><h3>Quarterly</h3><p>Costs ₹500 less than three single months and includes a training plan written for you.</p></div><strong>₹4,000</strong></li><li><div><h3>Personal training</h3><p>Twelve one-on-one sessions with a coach.</p></div><strong>₹6,000</strong></li></ul></div></section>
+<section><div class="w"><ul class="pr"><li><h3>Never touched a barbell?</h3><p>A coach teaches you the basics before you lift anything.</p></li><li><h3>Pay one month at a time</h3><p>Monthly members can stop whenever they like. There&#x27;s no lock-in.</p></li></ul></div></section>
 <section id="book"><div class="w two"><div><h2>Book your ₹100 trial day</h2><p>Pick a day and a coach will be there to meet you.</p></div>
 <form id="f"><label>Your name<input name="name" autocomplete="name" required></label>
 <label>What do you need?<select name="service"><option>Trial day</option><option>Monthly</option><option>Quarterly</option><option>Personal training</option></select></label>
 <label>Preferred day<input name="day" type="date" required></label>
 <button class="btn">Send on WhatsApp</button></form></div></section>
-<section id="visit" class="visit"><div class="w"><h2>Find the gym</h2><p>Sample address, Velachery, Chennai</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Velachery%2C+Chennai">Open in Google Maps</a></div></section>
+<section id="visit"><div class="w"><h2>Find the gym</h2><p>Sample address, Velachery, Chennai</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Velachery%2C+Chennai">Open in Google Maps</a></div></section>
 </main>
-<footer><div class="w">Irumbu Gym</div></footer></div>
+<footer><div class="w">Irumbu Gym</div></footer>
 <a class="btn stick" href="https://wa.me/919360955435?text=Hi%20Kavin%2C%20I%20saw%20your%20sample%20website.%20I%27d%20like%20one%20for%20my%20business.">Book a trial day</a>
 <script>
 // Opening hours and WhatsApp booking, used by every design
@@ -99,13 +100,17 @@ f.day.min=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new 
 f.onsubmit=ev=>{ev.preventDefault();
 const day=new Date(f.day.value+"T00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
 location.href="https://wa.me/919360955435?text="+encodeURIComponent(`Hi, I'm ${f.elements.name.value}. I'd like to book: ${f.service.value} on ${day}.`)};
-// Size the name to fill the poster, whatever its length
-const poster=document.getElementById("poster"),big=poster.querySelectorAll(".big");
-const fit=()=>{big.forEach(b=>b.style.fontSize="100px");const t=big[0].firstElementChild.getBoundingClientRect();
-const s=100*Math.min(poster.clientWidth*.94/t.width,poster.clientHeight*.86/t.height);big.forEach(b=>b.style.fontSize=s+"px")};
+// Load the bar: [distance from centre, diameter, colour, thickness], mirrored on both sides
+const bell=document.getElementById("bell");
+[[200,330,"#d3142f",44],[252,330,"#1b1a22",40],[300,250,"#2257c4",32],[340,180,"#f4f2ee",24],[372,70,"#8a8a8a",22]].forEach(([x,d,c,t])=>[-1,1].forEach(side=>{
+for(let k=0;k<=t;k+=2){const i=document.createElement("i");if(k===0||k>=t-1)i.className="face";i.style.cssText=`--x:${side*(x+k)};--d:${d};--c:${c}`;bell.appendChild(i)}}));
+// Size the name to the page width, whatever its length
+const big=document.querySelector(".big"),fit=()=>{big.style.fontSize="100px";const widest=matchMedia("(max-width:760px)").matches?Math.max(...[...big.children].map(s=>{const r=document.createRange();r.selectNodeContents(s);return r.getBoundingClientRect().width})):(()=>{const r=document.createRange();r.selectNodeContents(big);return r.getBoundingClientRect().width})();
+big.style.fontSize=100*(document.documentElement.clientWidth*.94)/widest+"px"};
 fit();document.fonts.ready.then(fit);addEventListener("resize",fit);
-if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches){
-poster.onpointermove=e=>{const r=poster.getBoundingClientRect();poster.style.setProperty("--dx",(e.clientX-r.left-r.width/2)*.35+"px");poster.style.setProperty("--dy",(e.clientY-r.top-r.height/2)*.2+"px")};
-poster.onpointerleave=()=>{poster.style.setProperty("--dx","0px");poster.style.setProperty("--dy","0px")}}
+// The bar turns with the scroll
+if(matchMedia("(prefers-reduced-motion:no-preference)").matches){let t=-32,want=-32;
+const step=()=>{t+=(want-t)*.12;bell.style.setProperty("--turn",t+"deg");if(Math.abs(want-t)>.1)requestAnimationFrame(step)};
+addEventListener("scroll",()=>{want=-32+Math.min(scrollY,900)*.12;requestAnimationFrame(step)},{passive:true})}
 </script>
 </body></html>
