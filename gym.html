@@ -55,6 +55,20 @@ form .btn{margin-top:.4rem}
 #visit p{font-size:1.25rem;margin-bottom:1.6rem;font-weight:600}
 footer{padding:1.4rem 0;font-weight:800;border-top:3px solid var(--ink)}
 .stick{display:none}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:800;margin-bottom:.5rem}
+.slots{display:flex;flex-wrap:wrap;gap:.5rem;max-height:11rem;overflow:auto;padding:3px}.slots label{display:block;cursor:pointer}.slots input{position:absolute;opacity:0;width:1px;min-height:0}
+.slots span{display:flex;align-items:center;min-height:44px;padding:0 .9rem;border:2px solid var(--ink);font-weight:600}
+.slots input:checked+span{background:var(--ink);color:#fff}.slots input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
+.stick[inert]{display:none}
+.land{background:#e3f6d8;color:#10240f;border-radius:1rem 1rem 1rem .2rem;padding:.9rem 1rem;text-transform:none}.land b{display:block;font-size:.8rem;color:#2c5a27}.land p{font-size:1rem;overflow-wrap:anywhere}
+
+#calc input[type=range]{width:100%;min-height:52px;border:0;padding:0;accent-color:var(--accent);background:transparent}
+#calc output{display:block;font:900 clamp(3.4rem,10vw,7rem)/.95 "Big Shoulders Display",Impact,sans-serif}
+.stack{display:flex;justify-content:center;align-items:center;gap:4px;height:11rem;margin:1rem 0;overflow:hidden;background:linear-gradient(var(--ink),var(--ink)) center/100% 14px no-repeat}
+.stack i{flex:0 1 auto;min-width:8px;border:3px solid var(--ink);border-radius:8px;animation:load .35s cubic-bezier(.2,1.4,.4,1)}.stack .gap{flex:0 100 min(30vw,16rem);border:0;height:0}.stack .q{width:2.4rem;height:10.5rem;background:#2257c4}.stack .m{width:1.4rem;height:7.5rem;background:#fff}
+@keyframes load{from{translate:60vw 0}}
+#how{font-size:1.25rem;font-weight:600}
+@media(prefers-reduced-motion:reduce){.stack i{animation:none}}
 @media(max-width:760px){nav,.hero .btn{display:none}.hero,.two{grid-template-columns:1fr;gap:2.2rem}.hero{padding-block:2.5rem}section{padding-block:3.2rem}footer{padding-bottom:6.5rem}
 .big span{display:block}.big{font-size:39vw}
 .sv li{grid-template-columns:4rem 1fr;gap:.6rem 1rem}.sv li::before{width:calc(var(--s)*.55);height:calc(var(--s)*.55);grid-row:span 2}.sv strong{grid-column:2}
@@ -63,7 +77,7 @@ footer{padding:1.4rem 0;font-weight:800;border-top:3px solid var(--ink)}
 </style>
 </head>
 <body>
-<p class="demo">Sample site by Kavin J S. The business, prices and address are made up. Buttons message Kavin.</p>
+<p class="demo">Sample site by Kavin J S. The business, prices and address are made up. Buttons message Kavin. <a href="index.html#yours"><b>Get one for your business →</b></a></p>
 <header class="w"><p>Strength gym in Velachery</p><nav aria-label="Page"><a href="#prices">Prices</a><a href="#book">Book</a><a href="#visit">Find us</a></nav></header>
 <main>
 <p class="big"><span>Irumbu</span> <span>Gym</span></p>
@@ -73,12 +87,17 @@ footer{padding:1.4rem 0;font-weight:800;border-top:3px solid var(--ink)}
   <div><h1>Lift before work, from 5am</h1><p>Irumbu is a strength gym in Velachery, open early Monday to Saturday. Try it for a day for ₹100.</p><a class="btn" href="https://wa.me/919360955435?text=Hi%20Kavin%2C%20I%20saw%20your%20sample%20website.%20I%27d%20like%20one%20for%20my%20business.">Book a trial day</a></div>
   <div><p id="now">Opening hours</p><ul class="week"><li data-day="Mon"><b>Mon</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Tue"><b>Tue</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Wed"><b>Wed</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Thu"><b>Thu</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Fri"><b>Fri</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Sat"><b>Sat</b><span class="bar" aria-hidden="true"><i style="left:0.00%;width:33.33%"></i><i style="left:61.11%;width:33.33%"></i></span><span class="t">5am–11am, 4pm–10pm</span></li><li data-day="Sun"><b>Sun</b><span class="bar" aria-hidden="true"><i style="left:5.56%;width:22.22%"></i></span><span class="t">6am–10am</span></li></ul></div>
 </div>
+<section id="calc"><div class="w"><h2>How long are you training?</h2>
+<label for="months">Months</label><input type="range" id="months" min="1" max="12" value="4">
+<output id="total" for="months"></output><div class="stack" id="stack" aria-hidden="true"></div><p id="how" aria-live="polite"></p></div></section>
 <section id="prices"><div class="w"><h2>Membership and coaching prices</h2><ul class="sv"><li><div><h3>Trial day</h3><p>Full access, with a coach to show you around.</p></div><strong>₹100</strong></li><li><div><h3>Monthly</h3><p>All the equipment, any time we&#x27;re open. No joining fee.</p></div><strong>₹1,500</strong></li><li><div><h3>Quarterly</h3><p>Costs ₹500 less than three single months and includes a training plan written for you.</p></div><strong>₹4,000</strong></li><li><div><h3>Personal training</h3><p>Twelve one-on-one sessions with a coach.</p></div><strong>₹6,000</strong></li></ul></div></section>
 <section><div class="w"><ul class="pr"><li><h3>Never touched a barbell?</h3><p>A coach teaches you the basics before you lift anything.</p></li><li><h3>Pay one month at a time</h3><p>Monthly members can stop whenever they like. There&#x27;s no lock-in.</p></li></ul></div></section>
 <section id="book"><div class="w two"><div><h2>Book your ₹100 trial day</h2><p>Pick a day and a coach will be there to meet you.</p></div>
 <form id="f"><label>Your name<input name="name" autocomplete="name" required></label>
 <label>What do you need?<select name="service"><option>Trial day</option><option>Monthly</option><option>Quarterly</option><option>Personal training</option></select></label>
 <label>Preferred day<input name="day" type="date" required></label>
+<fieldset><legend>Time</legend><div id="slots" class="slots" aria-live="polite"></div></fieldset>
+<div class="land"><b>This is what lands on the owner's WhatsApp</b><p id="msg"></p></div>
 <button class="btn">Send on WhatsApp</button></form></div></section>
 <section id="visit"><div class="w"><h2>Find the gym</h2><p>Sample address, Velachery, Chennai</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Velachery%2C+Chennai">Open in Google Maps</a></div></section>
 </main>
@@ -95,11 +114,6 @@ const on=today.find(([a,b])=>a<=now&&now<b),next=today.find(([a])=>a>now);
 document.getElementById("now").textContent=on?"Open now, until "+say(on[1]):next?"Closed now. Opens at "+say(next[0]):"Closed for today";
 document.getElementById("now").classList.toggle("on",!!on);
 document.querySelector(`[data-day="${p.weekday}"]`)?.classList.add("today");
-const f=document.getElementById("f");
-f.day.min=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
-f.onsubmit=ev=>{ev.preventDefault();
-const day=new Date(f.day.value+"T00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
-location.href="https://wa.me/919360955435?text="+encodeURIComponent(`Hi, I'm ${f.elements.name.value}. I'd like to book: ${f.service.value} on ${day}.`)};
 // Load the bar: [distance from centre, diameter, colour, thickness], mirrored on both sides
 const bell=document.getElementById("bell");
 [[200,330,"#d3142f",44],[252,330,"#1b1a22",40],[300,250,"#2257c4",32],[340,180,"#f4f2ee",24],[372,70,"#8a8a8a",22]].forEach(([x,d,c,t])=>[-1,1].forEach(side=>{
@@ -112,5 +126,18 @@ fit();document.fonts.ready.then(fit);addEventListener("resize",fit);
 if(matchMedia("(prefers-reduced-motion:no-preference)").matches){let t=-32,want=-32;
 const step=()=>{t+=(want-t)*.12;bell.style.setProperty("--turn",t+"deg");if(Math.abs(want-t)>.1)requestAnimationFrame(step)};
 addEventListener("scroll",()=>{want=-32+Math.min(scrollY,900)*.12;requestAnimationFrame(step)},{passive:true})}
+</script>
+<script src="book.js"></script>
+<script>
+// Cheapest mix of ₹4,000 quarters and ₹1,500 months
+(()=>{const best=n=>{let top;for(let q=0;q<=Math.ceil(n/3);q++){const m=Math.max(0,n-q*3),cost=q*4000+m*1500;if(!top||cost<top.cost)top={q,m,cost}}return top};
+console.assert(best(1).cost===1500&&best(3).cost===4000&&best(5).cost===7000&&best(12).cost===16000,"best() is wrong");
+const range=document.getElementById("months"),stack=document.getElementById("stack");
+const show=()=>{const n=+range.value,{q,m,cost}=best(n),save=n*1500-cost;
+document.getElementById("total").textContent="₹"+cost.toLocaleString("en-IN");
+stack.textContent="";const side=[...Array(q).fill("q"),...Array(m).fill("m")];[...side.slice().reverse(),"gap",...side].forEach(c=>stack.appendChild(document.createElement("i")).className=c);
+const s=(k,w)=>k?k+" "+w+(k>1?"s":""):"";
+document.getElementById("how").textContent=n+(n>1?" months":" month")+": "+[s(q,"quarterly plan"),s(m,"monthly payment")].filter(Boolean).join(" + ")+(save?". You save ₹"+save.toLocaleString("en-IN")+".":".")};
+range.oninput=show;show()})();
 </script>
 </body></html>

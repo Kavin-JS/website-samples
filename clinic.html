@@ -58,6 +58,19 @@ input,select{font:inherit;color:inherit;width:100%;min-height:52px;padding:.6rem
 .visit{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
 #visit{border-top:1.5px solid var(--ink)}
 footer{padding:2rem 0;font-size:.95rem;border-top:1.5px solid var(--ink)}.stick{display:none}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:800;margin-bottom:.5rem}
+.slots{display:flex;flex-wrap:wrap;gap:.5rem;max-height:11rem;overflow:auto;padding:3px}.slots label{display:block;cursor:pointer}.slots input{position:absolute;opacity:0;width:1px;min-height:0}
+.slots span{display:flex;align-items:center;min-height:44px;padding:0 .9rem;border:2px solid var(--ink);font-weight:600}
+.slots input:checked+span{background:var(--ink);color:#fff}.slots input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
+.stick[inert]{display:none}
+.land{background:#e3f6d8;color:#10240f;border-radius:1rem 1rem 1rem .2rem;padding:.9rem 1rem;text-transform:none}.land b{display:block;font-size:.8rem;color:#2c5a27}.land p{font-size:1rem;overflow-wrap:anywhere}
+.slots span{border-radius:99px;border-width:1.5px}
+#tooth{overflow:hidden}#tooth .two{align-items:center;margin-top:2rem}
+.mouth{perspective:900px}.arch{position:relative;width:min(100%,26rem);aspect-ratio:1;margin-inline:auto;transform:rotateX(var(--rx,32deg)) rotateY(var(--ry,0deg));transition:transform .2s}
+.arch button{position:absolute;width:11%;height:13%;margin:-6.5% -5.5%;border:1.5px solid var(--ink);border-radius:45% 45% 38% 38%;background:linear-gradient(#fff,#dcebe5);box-shadow:0 7px 0 #9dbdb2;cursor:pointer;font:600 .7rem "Mukta Malar",sans-serif;color:var(--ink);transition:translate .15s}
+.arch button:hover{translate:0 -6px}.arch button[aria-pressed=true]{background:var(--sun);box-shadow:0 3px 0 #b07c10;translate:0 4px}
+.why{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.why button{font:600 1rem "Mukta Malar",sans-serif;min-height:44px;padding:0 1rem;border:1.5px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}.why button[aria-pressed=true]{background:var(--ink);color:#fff}
+#advice{background:var(--tint);border-radius:1.2rem;padding:1.2rem 1.4rem;min-height:9rem}#advice strong{font:800 2rem/1.2 "Bricolage Grotesque",sans-serif;display:block}#advice .btn{margin-top:.8rem}
 @media(max-width:860px){.hero,.two,.know{grid-template-columns:1fr}.know li{border-radius:9rem 9rem 1.2rem 1.2rem;padding-top:3rem}
 .cards button{grid-template-columns:1fr auto}.cards h3{grid-column:1}.cards strong{grid-column:2;font-size:1.5rem}.cards span{grid-column:1/-1;grid-row:2}.cards em{grid-column:1/-1;grid-row:3;justify-self:start;padding:.4rem 1.4rem;margin-top:.4rem}
 .week li{grid-template-columns:3rem 1fr;gap:.2rem .8rem}.week .t{grid-column:2;font-size:.95rem}}
@@ -67,20 +80,25 @@ footer{padding:2rem 0;font-size:.95rem;border-top:1.5px solid var(--ink)}.stick{
 </style>
 </head>
 <body>
-<p class="demo">Sample site by Kavin J S. The business, prices and address are made up. Buttons message Kavin.</p>
+<p class="demo">Sample site by Kavin J S. The business, prices and address are made up. Buttons message Kavin. <a href="index.html#yours"><b>Get one for your business →</b></a></p>
 <header class="w"><p class="logo"><span lang="ta">புன்னகை</span>Punnagai Dental</p><nav aria-label="Page"><a href="#prices">Prices</a><a href="#hours">Hours</a><a href="#book">Book</a></nav></header>
 <main>
 <div class="hero w"><div><p id="now">Opening hours below</p><h1>See a dentist after work, until 8:30pm</h1><p>Evening appointments in Anna Nagar, Monday to Friday. A check-up is ₹300, and you&#x27;ll know the price of any treatment before we start.</p><a class="btn" href="https://wa.me/919360955435?text=Hi%20Kavin%2C%20I%20saw%20your%20sample%20website.%20I%27d%20like%20one%20for%20my%20business.">Book on WhatsApp</a></div>
 <figure class="clock"><svg id="dial" viewBox="-200 -200 400 400" role="img" aria-label="24-hour dial showing today's opening hours">
 <circle r="190" fill="#fff" stroke="#0c2e2b" stroke-width="1.5"/><circle r="150" fill="none" stroke="#c9eadd" stroke-width="38"/></svg>
 <figcaption>Open hours today, on a 24-hour dial (India time)</figcaption></figure></div>
+<section id="tooth"><div class="w"><h2>Where does it hurt?</h2><div class="two">
+<div class="mouth"><div class="arch" id="arch" role="group" aria-label="Pick a tooth"></div></div>
+<div><p>Tap the tooth, then tell us what is wrong.</p><div class="why" id="why" role="group" aria-label="What is wrong"></div><div id="advice" aria-live="polite">Pick a tooth and a problem to see the likely treatment and its price.</div><p><small>A guide only. The dentist decides after looking.</small></p></div></div></div></section>
 <section id="prices"><div class="w"><h2>What treatment costs</h2><p>Tap a treatment to start a booking.</p><ul class="cards"><li><button type="button" data-pick="Check-up"><strong>₹300</strong><h3>Check-up</h3><span>A full exam. We tell you what needs treating and what can wait.</span><em>Choose</em></button></li><li><button type="button" data-pick="Cleaning"><strong>₹1,000</strong><h3>Cleaning</h3><span>Scaling and polish in one sitting.</span><em>Choose</em></button></li><li><button type="button" data-pick="Filling"><strong>From ₹1,200</strong><h3>Filling</h3><span>Tooth-coloured and finished the same day.</span><em>Choose</em></button></li><li><button type="button" data-pick="Root canal"><strong>From ₹4,500</strong><h3>Root canal</h3><span>We numb the tooth first and explain each step before we do it.</span><em>Choose</em></button></li></ul></div></section>
 <section><div class="w"><h2>Before you sit in the chair</h2><ul class="know"><li><h3>The price won&#x27;t change</h3><p>We agree the cost before treatment starts, and that&#x27;s what you pay.</p></li><li><h3>We&#x27;ll say if it can wait</h3><p>If a tooth doesn&#x27;t need treating yet, you&#x27;ll hear that from us.</p></li><li><h3>You get a fixed time</h3><p>Book a slot and we&#x27;ll see you then, so you aren&#x27;t stuck in a queue.</p></li></ul></div></section>
 <section id="hours"><div class="w"><h2>Opening hours</h2><ul class="week"><li data-day="Mon"><b>Mon</b><span class="bar" aria-hidden="true"><i style="left:25.00%;width:19.44%"></i><i style="left:66.67%;width:19.44%"></i></span><span class="t">9:30am–1pm, 5pm–8:30pm</span></li><li data-day="Tue"><b>Tue</b><span class="bar" aria-hidden="true"><i style="left:25.00%;width:19.44%"></i><i style="left:66.67%;width:19.44%"></i></span><span class="t">9:30am–1pm, 5pm–8:30pm</span></li><li data-day="Wed"><b>Wed</b><span class="bar" aria-hidden="true"><i style="left:25.00%;width:19.44%"></i><i style="left:66.67%;width:19.44%"></i></span><span class="t">9:30am–1pm, 5pm–8:30pm</span></li><li data-day="Thu"><b>Thu</b><span class="bar" aria-hidden="true"><i style="left:25.00%;width:19.44%"></i><i style="left:66.67%;width:19.44%"></i></span><span class="t">9:30am–1pm, 5pm–8:30pm</span></li><li data-day="Fri"><b>Fri</b><span class="bar" aria-hidden="true"><i style="left:25.00%;width:19.44%"></i><i style="left:66.67%;width:19.44%"></i></span><span class="t">9:30am–1pm, 5pm–8:30pm</span></li><li data-day="Sat"><b>Sat</b><span class="bar" aria-hidden="true"><i style="left:25.00%;width:25.00%"></i></span><span class="t">9:30am–2pm</span></li><li data-day="Sun"><b>Sun</b><span class="bar" aria-hidden="true"></span><span class="t">Closed</span></li></ul></div></section>
-<section id="book"><div class="w two"><div><h2>Ask for an appointment</h2><p>Tell us which day suits you. We&#x27;ll reply on WhatsApp with a time.</p></div>
+<section id="book"><div class="w two"><div><h2>Ask for an appointment</h2><p>Pick a day and a time. We&#x27;ll confirm on WhatsApp.</p></div>
 <form id="f"><label>Your name<input name="name" autocomplete="name" required></label>
 <label>What do you need?<select name="service"><option>Check-up</option><option>Cleaning</option><option>Filling</option><option>Root canal</option></select></label>
 <label>Preferred day<input name="day" type="date" required></label>
+<fieldset><legend>Time</legend><div id="slots" class="slots" aria-live="polite"></div></fieldset>
+<div class="land"><b>This is what lands on the owner's WhatsApp</b><p id="msg"></p></div>
 <button class="btn">Send on WhatsApp</button></form></div></section>
 <section id="visit"><div class="w visit"><div><h2>Find the clinic</h2><p>Sample address, Anna Nagar, Chennai</p></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Anna+Nagar%2C+Chennai">Open in Google Maps</a></div></section>
 </main>
@@ -97,11 +115,6 @@ const on=today.find(([a,b])=>a<=now&&now<b),next=today.find(([a])=>a>now);
 document.getElementById("now").textContent=on?"Open now, until "+say(on[1]):next?"Closed now. Opens at "+say(next[0]):"Closed for today";
 document.getElementById("now").classList.toggle("on",!!on);
 document.querySelector(`[data-day="${p.weekday}"]`)?.classList.add("today");
-const f=document.getElementById("f");
-f.day.min=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
-f.onsubmit=ev=>{ev.preventDefault();
-const day=new Date(f.day.value+"T00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
-location.href="https://wa.me/919360955435?text="+encodeURIComponent(`Hi, I'm ${f.elements.name.value}. I'd like to book: ${f.service.value} on ${day}.`)};
 
 // Draw today's sessions on the dial: midnight at the bottom, noon at the top
 const dial=document.getElementById("dial");
@@ -115,5 +128,21 @@ const[x1,y1]=pt(num(now),126),[x2,y2]=pt(num(now),180);add("line",{id:"hand",x1,
 add("text",{class:"time",y:-8},say(now));add("text",{y:36},today.length?"today":"closed today");
 // Choosing a treatment fills in the form
 document.querySelectorAll("[data-pick]").forEach((b,_,all)=>{b.setAttribute("aria-pressed",false);b.onclick=()=>{all.forEach(x=>x.setAttribute("aria-pressed",x===b));f.service.value=b.dataset.pick;document.getElementById("book").scrollIntoView();f.elements.name.focus({preventScroll:true})}});
+</script>
+<script src="book.js"></script>
+<script>
+// Tooth picker: 16 upper teeth on an arch, numbered from the patient's right
+(()=>{const arch=document.getElementById("arch"),why=document.getElementById("why"),out=document.getElementById("advice");
+const advice={"It aches by itself":["Root canal","From ₹4,500"],"Hurts with hot or cold":["Filling","From ₹1,200"],"I can see a hole":["Filling","From ₹1,200"],"Stains or bleeding gums":["Cleaning","₹1,000"],"Just checking":["Check-up","₹300"]};
+let tooth=0,problem="";
+const press=(box,btn)=>box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===btn));
+const button=(box,text,label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=text;b.setAttribute("aria-label",label);b.setAttribute("aria-pressed",false);b.onclick=()=>{press(box,b);fn();show()};box.appendChild(b);return b};
+for(let i=0;i<16;i++){const a=Math.PI*(1-i/15),b=button(arch,i+1,"Tooth "+(i+1),()=>tooth=i+1);b.style.left=50+43*Math.cos(a)+"%";b.style.top=82-70*Math.sin(a)+"%"}
+Object.keys(advice).forEach(k=>button(why,k,k,()=>problem=k));
+function show(){if(!tooth||!problem)return;const[name,price]=advice[problem];out.textContent="";
+const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return out.appendChild(e)};
+add("span","Tooth "+tooth+": likely a "+name.toLowerCase());add("strong",price);
+const go=add("button","Book this","btn");go.type="button";go.onclick=()=>{f.service.value=name;f.dataset.note="Tooth "+tooth+": "+problem.toLowerCase()+".";refreshMsg();document.getElementById("book").scrollIntoView()}}
+if(matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches){const m=arch.parentElement;m.onpointermove=e=>{const r=m.getBoundingClientRect();arch.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*30+"deg");arch.style.setProperty("--rx",32-((e.clientY-r.top)/r.height-.5)*24+"deg")}}})();
 </script>
 </body></html>
