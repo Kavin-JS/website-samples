@@ -2,7 +2,8 @@
 (() => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   const css = document.createElement("style");
-  css.textContent = `#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+  css.textContent = `main{overflow-x:clip}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 #ring{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px;border:2px solid #fff;border-radius:50%;pointer-events:none;z-index:51;mix-blend-mode:difference;transition:width .2s,height .2s,margin .2s,background .2s;opacity:0}
 #ring.big{width:76px;height:76px;margin:-38px;background:#fff}`;
   document.head.append(css);

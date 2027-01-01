@@ -78,11 +78,21 @@ fieldset{border:0;padding:0;min-width:0}legend{font-weight:800;margin-bottom:.5r
 .stick{display:flex;position:fixed;inset:auto 1rem 1rem;box-shadow:0 6px 22px #0004;border:2px solid #fff}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 </style>
+<link rel="stylesheet" href="stage.css">
+<style>:root{--film-accent:var(--sun);--film-font:"Bricolage Grotesque",sans-serif}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <p class="demo">Sample site by Kavin J S. The business, prices and address are made up. Buttons message Kavin. <a href="index.html#yours"><b>Get one for your business →</b></a></p>
 <header class="w"><p class="logo"><span lang="ta">புன்னகை</span>Punnagai Dental</p><nav aria-label="Page"><a href="#prices">Prices</a><a href="#hours">Hours</a><a href="#book">Book</a></nav></header>
 <main>
+<section id="film" aria-label="A visit to the clinic"><div class="frame"><canvas aria-hidden="true"></canvas>
+<div class="shot on"><p>Punnagai Dental, Anna Nagar</p><p class="t">Open after work, till 8:30pm</p><p>Scroll to walk through a visit ↓</p></div>
+<div class="shot"><p>First, a look</p><p class="t">Check-up</p><p class="price">₹300</p><p>A full exam. We tell you what needs treating and what can wait.</p></div>
+<div class="shot"><p>In one sitting</p><p class="t">Cleaning</p><p class="price">₹1,000</p><p>Scaling and polish.</p></div>
+<div class="shot"><p>Numbed first</p><p class="t">Root canal</p><p class="price">From ₹4,500</p><p>We explain each step before we do it. Fillings from ₹1,200.</p></div>
+<div class="shot"><p>Weekday evenings</p><p class="t">Leave smiling</p><p>Pick a day and time. We confirm on WhatsApp.</p><a class="btn" href="#book">Book a visit</a></div>
+<div class="meter" aria-hidden="true"><i></i></div></div></section>
 <div class="hero w"><div><p id="now">Opening hours below</p><h1>See a dentist after work, until 8:30pm</h1><p>Evening appointments in Anna Nagar, Monday to Friday. A check-up is ₹300, and you&#x27;ll know the price of any treatment before we start.</p><a class="btn" href="https://wa.me/919360955435?text=Hi%20Kavin%2C%20I%20saw%20your%20sample%20website.%20I%27d%20like%20one%20for%20my%20business.">Book on WhatsApp</a></div>
 <figure class="clock"><svg id="dial" viewBox="-200 -200 400 400" role="img" aria-label="24-hour dial showing today's opening hours">
 <circle r="190" fill="#fff" stroke="#0c2e2b" stroke-width="1.5"/><circle r="150" fill="none" stroke="#c9eadd" stroke-width="38"/></svg>
@@ -147,4 +157,5 @@ if(matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").match
 </script>
 <style>:root{--trail:#0d8a72}</style>
 <script src="fx.js"></script>
+<script type="module" src="clinic3d.js"></script>
 </body></html>
