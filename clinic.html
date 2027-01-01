@@ -145,4 +145,6 @@ add("span","Tooth "+tooth+": likely a "+name.toLowerCase());add("strong",price);
 const go=add("button","Book this","btn");go.type="button";go.onclick=()=>{f.service.value=name;f.dataset.note="Tooth "+tooth+": "+problem.toLowerCase()+".";refreshMsg();document.getElementById("book").scrollIntoView()}}
 if(matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches){const m=arch.parentElement;m.onpointermove=e=>{const r=m.getBoundingClientRect();arch.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*30+"deg");arch.style.setProperty("--rx",32-((e.clientY-r.top)/r.height-.5)*24+"deg")}}})();
 </script>
+<style>:root{--trail:#0d8a72}</style>
+<script src="fx.js"></script>
 </body></html>

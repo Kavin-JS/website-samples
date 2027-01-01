@@ -140,4 +140,6 @@ const s=(k,w)=>k?k+" "+w+(k>1?"s":""):"";
 document.getElementById("how").textContent=n+(n>1?" months":" month")+": "+[s(q,"quarterly plan"),s(m,"monthly payment")].filter(Boolean).join(" + ")+(save?". You save ₹"+save.toLocaleString("en-IN")+".":".")};
 range.oninput=show;show()})();
 </script>
+<style>:root{--trail:#d81e2c}</style>
+<script src="fx.js"></script>
 </body></html>

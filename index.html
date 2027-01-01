@@ -16,7 +16,6 @@ body{font:400 1.1rem/1.55 "DM Sans",system-ui,sans-serif;background:var(--night)
 h1,h2,h3{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(2.4rem,5vw,4.5rem)}h2{font-size:clamp(1.9rem,3.8vw,3.2rem)}h3{font-size:1.2rem}
 #sky{position:fixed;inset:0;width:100%;height:100%;display:block}
-#torch{position:fixed;left:0;top:0;width:34rem;height:34rem;margin:-17rem;border-radius:50%;background:radial-gradient(circle,#ffb62722,#ffb62700 65%);pointer-events:none;z-index:1;opacity:0}
 main,footer{position:relative;z-index:2}
 .w{width:min(1180px,100% - 2.4rem);margin-inline:auto}
 .scene{min-height:100svh;display:flex;align-items:center;padding-block:4rem;background:linear-gradient(90deg,#090a16e6 22%,#090a1600 52%)}
@@ -54,37 +53,52 @@ fieldset{border:0;padding:0;margin-top:1.6rem;min-width:0}legend{font-weight:700
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-block:6rem 4rem;counter-reset:s}
 .how li{counter-increment:s;border-top:3px solid var(--sun);padding-top:1rem}.how li::before{content:counter(s);font:800 3rem/1 "Unbounded",sans-serif;color:var(--sun)}.how h3{margin:.6rem 0 .4rem}.how p{color:var(--muted)}
 footer{background:var(--night);padding:2rem 0 6.5rem;border-top:1px solid #ffffff22}
-#dock{position:fixed;z-index:3;right:1rem;bottom:1rem;max-width:calc(100% - 2rem);translate:0 150%;visibility:hidden;transition:translate .35s,visibility .35s}
+#dock{position:fixed;z-index:5;right:1rem;bottom:calc(5vh + .7rem);max-width:calc(100% - 2rem);translate:0 150%;visibility:hidden;transition:translate .35s,visibility .35s}
 #dock.on{translate:0 0;visibility:visible}#dock span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-@media(max-width:820px){.scene{align-items:flex-end;padding-block:1.5rem 5rem;background:none}.scene .w{background:linear-gradient(#090a1600,#090a16e6 14%);padding-top:2rem}#yours .w{background:none}.card img{display:none}.build,.how{grid-template-columns:minmax(0,1fr)}.stage{position:static;justify-self:center}#torch{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}#torch{display:none}}
+/* Film: each scene pins while the camera plays its shot */
+h1 i{font-style:normal;display:inline-block}h1 b{display:inline-block;animation:drop .9s cubic-bezier(.2,1.3,.3,1) backwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes drop{from{opacity:0;transform:perspective(500px) translate3d(0,-60px,220px) rotateX(-100deg)}}
+.bar{position:fixed;left:0;right:0;top:0;height:5vh;background:#000;z-index:4;pointer-events:none}.bar.low{top:auto;bottom:0;display:grid;place-items:center;font:500 .95rem "DM Sans",sans-serif;color:#d9d6ea}
+.past .bar{display:none}
+.scene:not(#yours){display:block;height:250svh;padding:0;background:none}
+.scene:not(#yours) .w{position:sticky;top:0;height:100svh;display:flex;align-items:center;perspective:1100px}
+.scene:not(#yours):first-child{height:190svh}
+.scene:not(#yours) .w::before{content:"";position:absolute;inset:0 auto 0 -50vw;width:105vw;background:linear-gradient(90deg,#090a16e6 45%,#090a1600);z-index:-1;opacity:var(--o,1)}
+.copy,.card{opacity:var(--o,1)}
+.copy{transform:translate3d(0,calc((1 - var(--o,1))*-90px),0)}
+.card{transform:translateX(calc(var(--in,0)*-60px)) rotateY(calc(var(--in,0)*70deg + var(--ty,0deg))) rotateX(var(--tx,0deg));transform-origin:left center}
+.card img{max-height:24svh;object-fit:cover;object-position:top}
+@media(prefers-reduced-motion:reduce){.scene:not(#yours),.scene:not(#yours):first-child{height:100svh}h1 b{animation:none}}
+@media(max-width:820px){.bar{height:2.2rem}.bar.low{font-size:.8rem}.scene:not(#yours) .w{align-items:flex-end;padding:0 0 6.8rem;background:none}.scene:not(#yours) .w::before{display:none}.scene .copy{background:linear-gradient(#090a1600,#090a16e6 14%);padding-top:2rem}.card img{display:none}.build,.how{grid-template-columns:minmax(0,1fr)}.stage{position:static;justify-self:center}}
+@media(max-width:820px){#dock{bottom:2.7rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas><div id="torch" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas><div class="bar" aria-hidden="true"></div><div class="bar low" aria-hidden="true"><span id="sub"></span></div>
 <main>
-<section class="scene" data-shop="2"><div class="w"><div class="copy">
-  <h1>Your shop, lights on.</h1>
+<section class="scene" data-shop="2" data-line="7 pm. The street switches on."><div class="w"><div class="copy">
+  <h1 aria-label="Your shop, lights on."><span aria-hidden="true"><i><b style="--i:0">Y</b><b style="--i:1">o</b><b style="--i:2">u</b><b style="--i:3">r</b></i> <i><b style="--i:4">s</b><b style="--i:5">h</b><b style="--i:6">o</b><b style="--i:7">p</b><b style="--i:8">,</b></i> <i><b style="--i:9">l</b><b style="--i:10">i</b><b style="--i:11">g</b><b style="--i:12">h</b><b style="--i:13">t</b><b style="--i:14">s</b></i> <i><b style="--i:15">o</b><b style="--i:16">n</b><b style="--i:17">.</b></i></span></h1>
   <p>I build one-page websites for clinics, gyms and local shops, with your prices, hours and WhatsApp booking. Try your name on the sign.</p>
   <label class="f">Your business name<input type="text" id="n1" maxlength="28" placeholder="e.g. Anbu Bakery" autocomplete="organization"></label>
-  <div class="row"><a class="btn" href="#yours">Design my site</a><a class="btn ghost" href="#clinic">See the samples</a></div>
+  <div class="row"><a class="btn" href="#yours">Design my site</a><a class="btn ghost" href="#clinic" data-mid>See the samples</a></div>
 </div></div></section>
 
-<section class="scene" data-shop="0" id="clinic"><div class="w"><div class="card">
+<section class="scene" data-shop="0" id="clinic" data-line="Scene 1: a patient taps the tooth that hurts."><div class="w"><div class="card">
   <a href="clinic.html"><img src="clinic-preview.jpg" alt="Preview of the dental clinic sample" width="1200" height="630"></a>
   <p class="tag">Sample 1, a made-up business</p><h2>Dental clinic</h2>
   <ul><li><b>Tap a sore tooth</b> and get a treatment and its price</li><li><b>Pick a time slot</b> from the clinic's hours</li><li><b>See the message</b> the owner would receive</li></ul>
   <a class="btn" href="clinic.html">Open the clinic site</a>
 </div></div></section>
 
-<section class="scene" data-shop="1" id="gym"><div class="w"><div class="card">
+<section class="scene" data-shop="1" id="gym" data-line="Scene 2: a member finds the cheapest plan."><div class="w"><div class="card">
   <a href="gym.html"><img src="gym-preview.jpg" alt="Preview of the gym sample" width="1200" height="630"></a>
   <p class="tag">Sample 2, a made-up business</p><h2>Strength gym</h2>
   <ul><li><b>A barbell that turns</b> as you scroll</li><li><b>Plan calculator</b> that finds the cheapest way to pay</li><li><b>Trial-day booking</b> with time slots</li></ul>
   <a class="btn" href="gym.html">Open the gym site</a>
 </div></div></section>
 
-<section class="scene" data-shop="2" id="yours"><div class="w">
+<section class="scene" data-shop="2" id="yours" data-line="Final scene: your shop."><div class="w">
   <h2>Now build yours</h2>
   <div class="build">
     <form id="b">
@@ -142,108 +156,34 @@ form.addEventListener("change",render);form.addEventListener("submit",e=>e.preve
 const seen=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));$("#dock").classList.toggle("on",![...seen.values()].some(Boolean))},{rootMargin:"-25% 0px"});
 io.observe($(".scene"));io.observe($("#yours"));
 
-// Cursor: torch glow, magnetic buttons, tilting cards and phone
+// Scroll playhead: text and cards enter, hold while the shot plays, then leave
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function play(){
+  const H=innerHeight;
+  document.body.classList.toggle("past",$("#yours").getBoundingClientRect().top<H*.5);
+  document.querySelectorAll(".scene:not(#yours)").forEach((s,i)=>{
+    const r=s.getBoundingClientRect(),p=-r.top/Math.max(1,r.height-H),cl=v=>Math.max(0,Math.min(1,v));
+    const enter=i?cl((p+.12)/.34):1,leave=cl((p-(i?.86:.25))/.3),o=calm?1:enter*(1-leave);
+    s.style.setProperty("--o",o);s.style.setProperty("--in",calm?0:1-enter+leave);
+    s.querySelector(".w").inert=o<.05;
+  });
+}
+addEventListener("scroll",play,{passive:true});addEventListener("resize",play);play();
+
+$("[data-mid]").addEventListener("click",e=>{e.preventDefault();const s=$("#clinic");scrollTo({top:s.offsetTop+(s.offsetHeight-innerHeight)*(calm?0:.5),behavior:calm?"auto":"smooth"})});
+
+// Cursor: tilting cards and phone
 if(matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches){
   const tilt=(e,node,max)=>{const r=node.getBoundingClientRect();return[(e.clientX-r.left-r.width/2)/r.width*max,(e.clientY-r.top-r.height/2)/r.height*max]};
   const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
-  addEventListener("pointermove",e=>{const t=$("#torch"),p=$("#phone");t.style.opacity=1;t.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  addEventListener("pointermove",e=>{const p=$("#phone");
     const[x,y]=tilt(e,p,14);p.style.setProperty("--ry",clamp(x,22)+"deg");p.style.setProperty("--rx",clamp(-y,12)+"deg")});
-  document.querySelectorAll(".btn:not(#dock)").forEach(b=>{b.onpointermove=e=>{const[x,y]=tilt(e,b,14);b.style.translate=`${x}px ${y}px`};b.onpointerleave=()=>b.style.translate=""});
-  document.querySelectorAll(".card").forEach(c=>{c.onpointermove=e=>{const[x,y]=tilt(e,c,12);c.style.transform=`perspective(900px) rotateY(${x}deg) rotateX(${-y}deg)`};c.onpointerleave=()=>c.style.transform=""});
+  document.querySelectorAll(".card").forEach(c=>{c.onpointermove=e=>{const[x,y]=tilt(e,c,12);c.style.setProperty("--ty",x+"deg");c.style.setProperty("--tx",-y+"deg")};c.onpointerleave=()=>{c.style.removeProperty("--ty");c.style.removeProperty("--tx")}});
 }
 </script>
 
-<script type="module">
-// The street: three shopfronts. Scrolling flies the camera between them.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-const renderer=new THREE.WebGLRenderer({canvas:document.getElementById("sky"),antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene=new THREE.Scene();scene.background=new THREE.Color("#090a16");scene.fog=new THREE.Fog("#090a16",26,75);
-const cam=new THREE.PerspectiveCamera(42,1,.1,200);
-const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-const texture=(w,h,draw)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.paint=(...a)=>{const g=c.getContext("2d");g.clearRect(0,0,w,h);draw(g,w,h,...a);t.needsUpdate=true};return t};
-const glowTex=texture(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"#fff");r.addColorStop(1,"#fff0");g.fillStyle=r;g.fillRect(0,0,128,128)});glowTex.paint();
-const glow=(color,opacity)=>new THREE.MeshBasicMaterial({map:glowTex,color,opacity,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
-const box=(w,h,d,color,x,y,z,parent)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);parent.add(m);return m};
-const plane=(w,h,mat,x,y,z,parent)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);parent.add(m);return m};
-
-const signDraw=(g,w,h,text,colour)=>{g.fillStyle="#0d0e1c";g.fillRect(0,0,w,h);let size=110;g.textAlign="center";g.textBaseline="middle";
-  do{g.font=`800 ${size}px Unbounded, sans-serif`;size-=4}while(g.measureText(text).width>w-70&&size>30);
-  g.shadowColor=colour;g.shadowBlur=34;g.fillStyle=colour;g.fillText(text,w/2,h/2);g.fillText(text,w/2,h/2);g.shadowBlur=6;g.fillStyle="#fff";g.globalAlpha=.75;g.fillText(text,w/2,h/2);g.globalAlpha=1;
-  g.strokeStyle=colour;g.lineWidth=6;g.shadowBlur=20;g.strokeRect(14,14,w-28,h-28)};
-const winDraw=(g,w,h,colour,icon)=>{const r=g.createLinearGradient(0,0,0,h);r.addColorStop(0,"#fff4d6");r.addColorStop(1,colour);g.fillStyle=r;g.fillRect(0,0,w,h);
-  g.fillStyle="#0d0e1c";g.fillRect(0,h*.78,w,h*.22);for(let i=0;i<4;i++)g.fillRect(40+i*120,h*.6-(i%2)*30,70,h*.2+(i%2)*30);
-  g.font="150px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(icon,w/2,h*.34)};
-
-function shop(x,name,colour,icon){
-  const g=new THREE.Group();g.position.x=x;scene.add(g);
-  box(10,8,3,"#2a2c48",0,4,-1.5,g);box(10.5,.4,3.5,"#3b3e63",0,8.1,-1.5,g);
-  const sign=texture(1024,200,signDraw),win=texture(512,384,winDraw);
-  plane(8.6,1.7,new THREE.MeshBasicMaterial({map:sign}),0,6.5,.03,g);
-  const winMat=new THREE.MeshBasicMaterial({map:win});plane(5.4,4,winMat,-1.5,2.4,.03,g);
-  const doorMat=new THREE.MeshBasicMaterial({color:colour});plane(2.3,4,doorMat,3,2,.03,g);
-  box(.12,4,.1,"#0d0e1c",-1.5,2.4,.08,g);
-  const awning=[];
-  for(let i=0;i<10;i++){const s=box(.9,.12,1.5,i%2?"#f5f1e8":colour,-4.05+i*.9,4.95,.65,g);s.rotation.x=.38;if(!(i%2))awning.push(s)}
-  const light=new THREE.PointLight(colour,40,18);light.position.set(0,4,3);g.add(light);
-  const halo=plane(16,12,glow(colour,.22),0,4,-3.2,g);
-  const pool=plane(11,6,glow(colour,.45),0,.03,2.6,g);pool.rotation.x=-Math.PI/2;
-  g.userData={power:1,winMat,light,halo,pool,set(name,colour,icon,lit){sign.paint(name,colour);win.paint(colour,icon);for(const m of [doorMat,light,halo.material,pool.material,...awning.map(a=>a.material)])m.color.set(colour);this.power=lit?1:.55}};
-  g.userData.set(name,colour,icon,true);
-  return g;
-}
-const SAMPLES=[["PUNNAGAI DENTAL","#2fd6ae","🦷"],["IRUMBU GYM","#ffd21f","🏋"]];
-const shops=[shop(0,...SAMPLES[0]),shop(22,...SAMPLES[1]),shop(44,"YOUR NAME HERE","#ff4d6d","🛍")];
-let flick=0;
-const mine=()=>{const s=window.shop;shops[2].userData.set((s.name||"Your name here").toUpperCase(),s.colour,s.icon,!!s.name);flick=still?0:.35};
-addEventListener("shop",mine);mine();
-// Repaint the signs once the display font has arrived
-document.fonts.load("800 100px Unbounded").then(()=>{SAMPLES.forEach((s,i)=>shops[i].userData.set(...s,true));mine()});
-
-// Dark neighbours, street, lamps and stars
-[-22,66].forEach(x=>{const g=new THREE.Group();g.position.x=x;scene.add(g);box(10,7,3,"#171830",0,3.5,-1.5,g);box(5,3.4,.1,"#0d0e1c",-1.5,2.1,0,g)});
-const road=plane(190,40,new THREE.MeshStandardMaterial({color:"#14162a",roughness:.4,metalness:.35}),22,0,12,scene);road.rotation.x=-Math.PI/2;
-for(let x=-30;x<76;x+=4){const d=plane(1.8,.18,new THREE.MeshBasicMaterial({color:"#55587c"}),x,.02,8,scene);d.rotation.x=-Math.PI/2}
-[-11,11,33,55].forEach(x=>{box(.18,6.5,.18,"#3b3e63",x,3.25,3.2,scene);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:"#ffcf7a",depthWrite:false,blending:THREE.AdditiveBlending}));s.position.set(x,6.6,3.2);s.scale.setScalar(2.4);scene.add(s)});
-const pts=new Float32Array(900*3);for(let i=0;i<pts.length;i+=3){pts[i]=Math.random()*150-50;pts[i+1]=Math.random()*34+3;pts[i+2]=-Math.random()*30-6}
-const stars=new THREE.Points(new THREE.BufferGeometry().setAttribute("position",new THREE.BufferAttribute(pts,3)),new THREE.PointsMaterial({color:"#aeb4ff",size:.12,fog:false}));scene.add(stars);
-scene.add(new THREE.HemisphereLight("#8a90ff","#1a1020",.7));
-const torch=new THREE.PointLight("#ffdca0",30,16);scene.add(torch);
-
-const mouse={x:0,y:0};addEventListener("pointermove",e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1});
-const sections=[...document.querySelectorAll(".scene")];
-let W,H,narrow;
-function size(){W=innerWidth;H=innerHeight;narrow=W<=820;renderer.setSize(W,H,false);cam.aspect=W/H;
-  // Push the shop to the side of the text: right on wide screens, up on phones
-  cam.setViewOffset(W,H,narrow?0:-W*.21,narrow?H*.26:0,W,H);cam.updateProjectionMatrix()}
-addEventListener("resize",size);size();
-
-// Where the camera should be: blend between the shops of neighbouring sections
-function target(){
-  const mid=scrollY+H/2,c=sections.map(s=>s.offsetTop+Math.min(s.offsetHeight,H)/2);
-  let i=0;while(i<c.length-2&&mid>c[i+1])i++;
-  let t=Math.max(0,Math.min(1,(mid-c[i])/(c[i+1]-c[i])));t=t*t*(3-2*t);
-  const a=shops[sections[i].dataset.shop].position.x,b=shops[sections[i+1].dataset.shop].position.x;
-  const pull=Math.sin(t*Math.PI)*Math.min(1,Math.abs(b-a)/22);
-  // Fit the 10-wide shopfront into its share of the screen
-  const half=Math.tan(cam.fov*Math.PI/360),dist=Math.max(narrow?11.5/(2*half*cam.aspect):11.5/(2*half*cam.aspect*.53),18);
-  return{x:a+(b-a)*t,dist:dist+pull*10,y:pull*3};
-}
-let cur={x:44,dist:still?26:48,y:5},last=0;
-renderer.setAnimationLoop(now=>{
-  if(document.hidden)return;
-  const dt=Math.min((now-last)/1000,.1);last=now;
-  const to=target(),k=still?1:1-Math.exp(-dt*4.5);
-  for(const key in cur)cur[key]+=(to[key]-cur[key])*k;
-  const px=still?0:mouse.x,py=still?0:mouse.y;
-  cam.position.set(cur.x+px*1.6,4.2+cur.y-py*.9,cur.dist);cam.lookAt(cur.x,3.9,0);
-  torch.position.set(cur.x+px*8,4.5-py*4,3);
-  if(!still)stars.position.x=cur.x*.35;
-  flick=Math.max(0,flick-dt);
-  shops.forEach((s,i)=>{const u=s.userData,p=u.power*(i===2&&flick>0&&Math.random()<.4?.35:1);u.light.intensity=40*p;u.halo.material.opacity=.22*p;u.pool.material.opacity=.45*p;u.winMat.color.setScalar(.25+.75*p)});
-  renderer.render(scene,cam);
-});
-</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="film.js"></script>
+<script src="fx.js"></script>
 </body>
 </html>
